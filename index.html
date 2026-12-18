@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>مقاطع الفقر في «بداية ونهاية» و«برلين-ساحة أكسندر»</title>
+<style>
+  :root{
+    --paper:#f6f2e9; --card:#fffdf8; --ink:#241f1a; --ink-soft:#4b443a; --muted:#736a5c;
+    --line:#e4dccb; --line-soft:#eee7d9; --accent:#7c2d2d; --accent-2:#a8542f; --accent-wash:#f2e7d9;
+    --font-ui:'Noto Sans Arabic','Segoe UI',Tahoma,'Geeza Pro',system-ui,sans-serif;
+    --font-quote:'Noto Naskh Arabic','Amiri','Scheherazade New','Traditional Arabic','Times New Roman',serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-ui); font-size:16px; line-height:1.7;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  a{color:var(--accent)}
+
+  /* ---------- header ---------- */
+  header.site{border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fbf8f1 0%,var(--paper) 100%)}
+  header.site .wrap{padding-top:34px; padding-bottom:26px}
+  .kicker{margin:0 0 10px; font-size:.78rem; color:var(--accent); font-weight:600}
+  .kicker span{color:var(--muted); font-weight:400}
+  h1{
+    font-family:var(--font-quote); font-weight:700; margin:0;
+    font-size:clamp(1.7rem,4.6vw,2.7rem); line-height:1.35; letter-spacing:0;
+  }
+  .subtitle{margin:10px 0 0; font-size:clamp(.95rem,2.3vw,1.06rem); color:var(--ink-soft); line-height:1.85}
+  .subtitle b{font-weight:600; color:var(--ink)}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0; padding:0; list-style:none}
+  .stats li{
+    display:flex; align-items:baseline; gap:7px; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:6px 14px; font-size:.86rem; color:var(--ink-soft);
+  }
+  .stats .num{font-family:var(--font-quote); font-size:1.05rem; font-weight:700; color:var(--accent); line-height:1}
+  .provenance{
+    margin:16px 0 0; padding:12px 14px; border-inline-start:3px solid var(--accent-wash);
+    background:#fbf8f1; font-size:.84rem; color:var(--muted); line-height:1.8; border-radius:0 8px 8px 0;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky; top:0; z-index:20; background:rgba(246,242,233,.97);
+    border-bottom:1px solid var(--line); backdrop-filter:saturate(120%) blur(2px);
+  }
+  .controls .wrap{padding-top:14px; padding-bottom:12px}
+  .searchrow{position:relative; display:flex; align-items:center; gap:8px}
+  .searchrow .icon{
+    position:absolute; inset-inline-start:14px; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; color:var(--muted); pointer-events:none;
+  }
+  input[type=search]{
+    flex:1 1 auto; width:100%; min-width:0; font-family:inherit; font-size:1rem; color:var(--ink);
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:11px 44px 11px 14px; appearance:none; -webkit-appearance:none;
+  }
+  input[type=search]:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+  .clear{
+    flex:0 0 auto; font:inherit; font-size:.85rem; color:var(--accent); background:transparent;
+    border:1px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer;
+  }
+  .clear:hover{background:var(--accent-wash)}
+
+  .facets{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:12px; align-items:flex-start}
+  .facet{display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0}
+  .flabel{font-size:.76rem; color:var(--muted); font-weight:600; flex:0 0 auto}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{
+    font:inherit; font-size:.84rem; color:var(--ink-soft); background:var(--card);
+    border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer;
+    display:inline-flex; align-items:baseline; gap:6px; line-height:1.5;
+  }
+  .chip:hover:not(:disabled){border-color:var(--accent-2); color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--accent); border-color:var(--accent); color:#fff}
+  .chip[aria-pressed=true] .n{color:#f6dfd0}
+  .chip:disabled{opacity:.45; cursor:not-allowed}
+  .chip .n{font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+  select{
+    font:inherit; font-size:.85rem; color:var(--ink-soft); background:var(--card);
+    border:1px solid var(--line); border-radius:10px; padding:7px 10px; max-width:100%; cursor:pointer;
+  }
+  select:focus{outline:2px solid var(--accent); outline-offset:1px}
+  .bookhint{font-size:.76rem; color:var(--muted); display:none}
+  .bookhint.on{display:inline}
+
+  .statusbar{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+    padding:16px 0 4px; font-size:.86rem; color:var(--muted);
+  }
+  .statusbar b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
+  .reset{
+    font:inherit; font-size:.82rem; color:var(--accent); background:transparent; border:0;
+    padding:2px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+  }
+
+  /* ---------- cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr)); gap:16px; padding:10px 0 40px; align-items:start}
+  .card{
+    display:flex; flex-direction:column; gap:10px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 20px 14px; box-shadow:0 1px 0 rgba(60,45,25,.03), 0 6px 18px -14px rgba(60,45,25,.35);
+  }
+  .q{
+    margin:0; font-family:var(--font-quote); font-size:clamp(1.05rem,2.3vw,1.2rem);
+    line-height:2; color:var(--ink); letter-spacing:0;
+  }
+  .q::before{content:'«'; color:var(--accent-2)}
+  .q::after{content:'»'; color:var(--accent-2)}
+  .meta{display:flex; flex-direction:column; gap:3px; margin:0; font-size:.8rem; color:var(--muted); line-height:1.7}
+  .meta .top{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
+  .meta .novel{color:var(--ink-soft); font-weight:600}
+  .meta .page{
+    background:var(--accent-wash); color:var(--accent); border-radius:6px;
+    padding:1px 7px; font-weight:600; font-variant-numeric:tabular-nums;
+  }
+  .meta .book{color:var(--ink-soft)}
+  .axisline{display:block; font-size:.78rem; color:var(--accent-2); line-height:1.75}
+  .axisline .axl{color:var(--muted); font-size:.74rem}
+  .meta .dot{color:var(--line)}
+  .c{
+    margin:0; font-size:.9rem; color:var(--ink-soft); line-height:1.85;
+    padding-inline-start:12px; border-inline-start:3px solid var(--line-soft);
+  }
+  .cardfoot{display:flex; justify-content:flex-start; margin-top:auto; padding-top:2px}
+  .copy{
+    font:inherit; font-size:.8rem; color:var(--muted); background:transparent;
+    border:1px solid var(--line); border-radius:9px; padding:5px 11px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .copy:hover{color:var(--accent); border-color:var(--accent-2)}
+  .copy.done{color:#2f6b46; border-color:#bcd8c6; background:#f1f8f3}
+  .copy svg{width:13px; height:13px}
+
+  .empty{padding:48px 0 60px; text-align:center; color:var(--muted); font-size:.95rem}
+  .empty b{display:block; color:var(--ink); font-family:var(--font-quote); font-size:1.2rem; margin-bottom:6px}
+  footer.site{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted); font-size:.8rem; line-height:1.9}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    header.site .wrap{padding-top:24px; padding-bottom:20px}
+    .facets{gap:8px 14px}
+    .facet{gap:6px}
+    .flabel{font-size:.72rem}
+    .chip{font-size:.79rem; padding:5px 10px}
+    .card{padding:16px 15px 12px}
+    select{width:100%}
+    .facet.axis{flex:1 1 100%}
+    .controls{position:static}
+    .stats{gap:2px 14px; margin-top:14px}
+    .stats li{border:0; background:transparent; padding:0; font-size:.8rem}
+    .stats li:not(:first-child)::before{content:'·'; color:#c9bda6; margin-inline-end:7px}
+    .stats .num{font-size:.95rem}
+    .provenance{font-size:.79rem}
+  }
+  @media print{
+    .controls,.copy{display:none}
+    .cards{grid-template-columns:1fr 1fr}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <p class="kicker">مشروع رقمي · بحث في الأدب المقارن <span>· فهرس قابل للبحث</span></p>
+    <h1>مقاطع الفقر في روايتين</h1>
+    <p class="subtitle">
+      <b>«بداية ونهاية»</b> لنجيب محفوظ، و<b>«برلين-ساحة أكسندر»</b> لألفريد دوبلن في ترجمة صلاح حاتم.
+    </p>
+    <ul class="stats" id="stats">
+      <li><span class="num" id="sTotal">0</span> مقطعاً في الفهرس</li>
+      <li><span class="num" id="sMah">0</span> من «بداية ونهاية»</li>
+      <li><span class="num" id="sBer">0</span> من «برلين-ساحة أكسندر»</li>
+      <li><span class="num" id="sAxis">0</span> محوراً من الفصل الثالث</li>
+    </ul>
+    <p class="provenance">
+      كل مقطع اقتباس حرفي من الطبعة العربية لكل رواية، وأرقام الصفحات هي أرقام الصفحات في المطبوع،
+      والتعليقات المرافقة مأخوذة من تحليل البحث لا من إنشاء خارجي.
+    </p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="searchrow">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في النص والتعليق…" aria-label="بحث في نص المقاطع وتعليقاتها">
+      <button class="clear" id="clear" type="button" hidden>مسح</button>
+    </div>
+    <div class="facets">
+      <div class="facet">
+        <span class="flabel" id="lblNovel">الرواية</span>
+        <div class="chips" id="novelChips" role="group" aria-labelledby="lblNovel"></div>
+      </div>
+      <div class="facet">
+        <span class="flabel" id="lblBook">الكتاب</span>
+        <div class="chips" id="bookChips" role="group" aria-labelledby="lblBook"></div>
+        <span class="bookhint" id="bookHint">الكتب الخامس–التاسع تخصّ رواية دوبلن</span>
+      </div>
+      <div class="facet axis">
+        <label class="flabel" for="axisSel">المحور</label>
+        <select id="axisSel"></select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="statusbar">
+    <span id="status" role="status" aria-live="polite"></span>
+    <button class="reset" id="reset" type="button" hidden>إلغاء كل التصفية</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="empty" id="empty" hidden><b>لا مقطع يطابق هذا البحث</b>جرّب كلمة أخرى، أو ألغِ التصفية.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    المقاطع من «بداية ونهاية» لنجيب محفوظ، ومن «برلين-ساحة أكسندر» لألفريد دوبلن، ترجمة صلاح حاتم،
+    الهيئة العامة السورية للكتاب، دمشق 2022. المحاور الأربعة عشر كما وردت في الفصل الثالث من البحث.
+    الصفحة تعمل بلا إنترنت ولا ترسل شيئاً.
+  </div>
+</footer>
+
+<noscript><p class="wrap">هذه الصفحة تحتاج إلى تشغيل الجافاسكربت في المتصفح لعرض المقاطع والبحث فيها.</p></noscript>
+
+<script>
+const DATA = {"axes":["من يعاني من ظاهرة الفقر بين الروايتين","أثر البيئة ودور المدينة على ظاهرة الفقر بين الروايتين","قضية المعاش أو التأمين الاجتماعي والجفوة المؤسسية بين الروايتين","بيع الأثاث بسبب الفقر في الروايتين","الدخول في عالم الجريمة والانجرار فيه في الروايتين","التفاوت الطبقي وفكرة الثبات والتغير في الغني والفقر وعلاقة الدولة به","الرغبة في تحسين الحال المادي وعاقبتها وعلاقتها بالجريمة في الروايتين","الأشياء التي يغيّر الفقر طبيعتها بين الروايتين","اعتياد الجوع بين الروايتين","السخط على الدولة بسبب الفقر في الروايتين","الشعور بضآلة الإنسان وحياته بين الروايتين","نظرة الفقراء إلى الأغنياء بين الروايتين","خداع المرأة بسبب الفقر بين الروايتين","ظهور الموت المتعلق بالفقر بين الروايتين"],"books":{"5":"الخامس","6":"السادس","7":"السابع","8":"الثامن","9":"التاسع"},"records":[{"n":"«بداية ونهاية»","t":"ليس لنا من قريب نعتمد عليه , وقد رحل العزيز الغالي دون أن يترك شيئا إلا معاشه , ولا شك أن دون المرتب الذي كان لا يكاد يكفينا.فالحياة تبدو كالحة الوجه.ولكن الله لا يسنى عباده","p":21,"b":"","a":3,"c":"الأم بعد رحيل الزوج: خوف من المستقبل يوازنه أمل ديني يهوّن من حدة القلق."},{"n":"«بداية ونهاية»","t":"لن يكون في الإمكان إعطاؤكما أي مصروف يومي , ومن حسن الحظ أن المصروف ينفق عادة في وجوه تافهة","p":22,"b":"","a":8,"c":"الفقر يفرض الاستغناء عن الترفيه والنظر إليه كشيء ثانوي."},{"n":"«بداية ونهاية»","t":"ولكن ما أفزعها حقا هو ما قيل عن الإجراءات الطويلة التي تسبق المعاش, والتي تستغرق أشهرا طوالا.... وغادرا الوزارة في شبه ظلام من القلق واليأس وهتفت المرأة : كيف نلقى الحياة هذه الأشهر؟! وكيف نعيش بخمسة جنيهات بعد ذلك","p":28,"b":"","a":3,"c":"معاش الزوج يتأخر شهوراً، وسؤال الأم: كيف نعيش هذه الأشهر بخمسة جنيهات؟"},{"n":"«بداية ونهاية»","t":"ليس الفراق شر ما في الموت .إن الفراق حزن المطمئن.متاعبنا تتلاحق بحيث لا تدع لنا وقتا للتفكير في الحزن .لشد ما نتغير ونتدهور ولكن ينبغي أن نصبر أو على الأقل نتظاهر بالصبر","p":41,"b":"","a":8,"c":"المتاعب تتلاحق بحيث لا يبقى للفقراء وقت للتفكير في الحزن."},{"n":"«بداية ونهاية»","t":"وفضلا عن هذا كله فلم تواتها الفرصة للتنفيس عن حزنها بما جبهها من هموم العيش وأثقاله,ووجدت نفسها في الغالب مضطرة إلى تناسي أحزان القلب لتناضل ما يتهدد أسرتها من الضراء","p":48,"b":"","a":8,"c":"هموم العيش تسدّ على الأم باب التنفيس عن حزنها."},{"n":"«بداية ونهاية»","t":"ولكن ما الحيلة ؟ حتى الحزن نفسه محرم على أمثالنا من الفقراء","p":48,"b":"","a":8,"c":"حتى الحزن نفسه محرّم على أمثال الفقراء."},{"n":"«بداية ونهاية»","t":"ما جدوى وجع الدماغ ؟ روضى نفسك على قبول ما لا بد منه .هذه حياتي ولا حياة لي غيرها","p":54,"b":"","a":11,"c":"بعد حين يألف المرء الشقاء ويرضى بما لا بد منه: هذه حياتي ولا حياة لي غيرها."},{"n":"«بداية ونهاية»","t":"وما انفك الخوف يقض مضجع الأم ويجعلها ترمق المستقبل بقلق وحزن. بيد أن العادة كانت تحدث أثرها الملطف في تهوين الخطب وإساغته, فلم يعد التقشف في الغذاء مزعجا كما كان بادئ الأمر , وأخذت نفسية تألف مهنتها الجديدة , وتتطلع إلى زبائن جدد في شيء من الانكسار وكثير من الرجاء","p":55,"b":"","a":9,"c":"العادة تهوّن الخطب: لم يعد التقشف في الغذاء مزعجاً، ونفسية تألف مهنتها الجديدة."},{"n":"«بداية ونهاية»","t":"جاء في حديث مونولوجي لحسنين : \"كيف يحق لي أن أفكر في الحب على ما نكابد من قساوة الحياة ...لا يحب طبعي الجبن وبذلك يمكن أن أقتنص فرص الحب وسط برودة الفقر .الفقر! .. لو كان الفقر رجلا لقتلته !","p":65,"b":"","a":8,"c":"الحب ليس للأشقياء: حسنين يرى أن الفقر يحرمه فرص الحب."},{"n":"«بداية ونهاية»","t":"لك قلب تحسد عليه فإنه يستطيع رغم فجيعتنا وتعاستنا أن يعشق , وأن يستهين بنا جميعا في سبيل سعادته","p":103,"b":"","a":8,"c":"الأم تعاتب حسنين: قلبه ما زال يعشق رغم فجيعتهم وتعاستهم."},{"n":"«بداية ونهاية»","t":"وقالت لنفسها إنها ترضى الهوان في سبيل النقود التي تمس حاجة أسرتها إليها . ولم تكن في هذا كاذبة , فإن حق لا شك فيه , ولكنها صارحت نفسها بحقيقة وتجاهلت أخرى , وسرها _إن كان ثمة سرور_ أن تبدو لعينيها شهيدة , وضحية لليأس والفقر","p":178,"b":"","a":13,"c":"نفسية ترضى الهوان من أجل نقود تحتاجها أسرتها، وترى نفسها شهيدة اليأس والفقر."},{"n":"«بداية ونهاية»","t":"ثم كان يوم سعيد, أول يوم سعيد منذ عامين كئيبين...فنسوا سعادتهم وهم لا يشعرون, وتخايلت لأعينهم مرة أخرى الصعاب التي تكتنف حياتهم ,فحل التفكير وهمومه محل السعادة الصافية العابرة, عرف حسين حقيقة جديدة في حياته وهي أن السعادة قصيرة الأجل وأنها لا تعمر في النفس طويلا كالحزن والحسرة","p":191,"b":"","a":7,"c":"يوم البكالوريا: سعادة قصيرة الأجل يحل محلها التفكير في الخطوة القادمة."},{"n":"«بداية ونهاية»","t":"ينبغي أن يضحى أحدنا ويرضى بالتوظف الآن , وهذا هو واجب أنا , أنا أخوه الأكبر , وأنا صاحب البكالوريا , إني أدرك الحال على حقيقتها , وأعلم أنه من القسوة الشريرة أن أفكر  في تكملة تعليمي","p":194,"b":"","a":7,"c":"حسين يقرر التضحية بتعليمه والعمل لإنقاذ أسرته."},{"n":"«بداية ونهاية»","t":"التعليم العالي مرحلة طويلة شاقة , ومستقبله مجهول","p":249,"b":"","a":7,"c":"التعليم العالي مرحلة طويلة شاقة ومستقبله مجهول."},{"n":"«بداية ونهاية»","t":"أيقنت الآن فحسب وبعد أن تنسمت عبير الحياة الحقة في هذه الفيلا , أنه من الظلم أن نعد أنفسنا بين الأحياء","p":197,"b":"","a":12,"c":"زيارة فيلا أحمد بك: إحساس بأنه من الظلم أن يعدّ المرء نفسه بين الأحياء."},{"n":"«بداية ونهاية»","t":"وما جدوى الحنق ؟ لن نغير الدنيا ....يجب أن تتغير من حقنا ولا شك أن ننعم بالسكن النظيف والمأكل الصحي والمركز المرموق , ولكني أراجع حياتنا جملة فلا أجد بها خيرا أبدا","p":198,"b":"","a":6,"c":"لا جدوى من الحنق والدنيا لن تتغير: تسليم بعد سؤال الحق."},{"n":"«بداية ونهاية»","t":"والحق أنه وجد الحياة أشق مما كان يتصور.كان يغني في تخت على صبري, وينبري للعراك إذا دعا الداعي, ويتجر بالمخدرات , وفي حوزته امرأة لا بأس بجمالها ونقودها ولكن ظل كسبه دون ما كان يحلم به","p":188,"b":"","a":5,"c":"حياة حسن الضائعة: غناء وعراك ومخدرات وكسب دون ما كان يحلم به."},{"n":"«بداية ونهاية»","t":"إني أدرك الآن ماذا ساق أخي إلى هذا الوكر . أسرة ضائعة وحياة قاسية","p":207,"b":"","a":5,"c":"حسين يدرك أن ما ساق أخاه إلى هذا الوكر أسرة ضائعة وحياة قاسية."},{"n":"«بداية ونهاية»","t":"أما أمه فقد ضمته إلى صدرها وقبلت خديه , ولعلها تفعل هذا لأول مرة , أو في الأقل هو لا يذكر أنها قبلته قبل هذه المرة","p":213,"b":"","a":8,"c":"هموم الفقر تنسي العاطفة: الأم تقبّل ابنها عند رحيله، ولعله أول مرة."},{"n":"«بداية ونهاية»","t":"يا للعجب  إن مصر تأكل بنيها بلا رحمة .مع هذا يقال عنا إننا شعب راض .هذا لعمري منتهى البؤس","p":214,"b":"","a":10,"c":"حديث في القطار: مصر تأكل بنيها وتزعم أن شعبها راضٍ."},{"n":"«بداية ونهاية»","t":"لولا الفقر لواصلت تعليمي هل في ذلك شك ؟ .. الجاه والحظ والمهن المحترمة في بلدنا هذه وراثية","p":214,"b":"","a":6,"c":"الجاه والمهن المحترمة وراثية، ولولا الفقر لواصل تعليمه."},{"n":"«بداية ونهاية»","t":"وتحول عن النافذة إلى مرآة الصوان فطالع صورته في هيئة غريبة , بدا وجهه طويلا وقسماته شائهة ... فتضاحك وقال مخاطبًا صورته : إني أجمل منك بفضل الله ورحمته","p":216,"b":"","a":11,"c":"تعزية النفس: ما داخلنا أجمل من صورتنا."},{"n":"«بداية ونهاية»","t":"لا بد من الاقتصاد مهما كلفه الأمر , وإن قسوة الحياة التي عضتهم بلا رحمة لحريّة بأن تجعل من الاقتصاد عقيدة لهم","p":218,"b":"","a":8,"c":"قسوة الحياة تجعل من الاقتصاد عقيدة."},{"n":"«بداية ونهاية»","t":"لي فلسفتي الخاصة في الحياة , ألقِ بنفسك في عبابها ولا تخش شيئا .هل سمعت عن شخص واحد بمصر مات جوعًا ؟ فقال حسين مبتسمًا : أصل شعبنا اعتاد الجوع !","p":242,"b":"","a":9,"c":"ضحك مما لا يُضحك: أصل شعبنا اعتاد الجوع."},{"n":"«بداية ونهاية»","t":"أنت يا حسان أفندي من أسرة كبيرة فلا يمكن أن تدرك متاعب أسرتنا","p":243,"b":"","a":12,"c":"من كان في سعة لا يدرك متاعب أسرتنا."},{"n":"«بداية ونهاية»","t":"وورد على خاطره هذا السؤال (هل يمكن أن أقتنى يوما فيلا كهذه) وتخيل الحياة فيها ما بين المخدع والحديقة وما يتبعها عادة من سيارة وأسرة محترمة","p":261,"b":"","a":12,"c":"حلم الفيلا: المخدع والحديقة والسيارة والأسرة المحترمة."},{"n":"«برلين-ساحة أكسندر»","t":"ومن لديه فراء ارتداه، ومن ليس لديه فراء لم يلبس أي فراء.","p":199,"b":5,"a":2,"c":"يفتتح الكتاب الخامس بهذا التقسيم العاري لسكان المدينة في شباط البارد: الفرو هنا ليس زينة بل خط فاصل بين من يستطيع أن يحتمي ومن لا يستطيع."},{"n":"«برلين-ساحة أكسندر»","t":"علينا أن نكد ونكدح، فوق يجلس التنابلة، هؤلاء ينامون في الحلفة من ريش ويمتصوننا فيأخذون لحمنا ويتركون عظامنا.","p":202,"b":5,"a":12,"c":"مقطع المونتاج يضع العمل الشاق في مقابل من يجلسون في الأعلى، ويصف العلاقة بينهما بصور الجسد: الطفيلي يمتص لحم العامل ويترك عظامه."},{"n":"«برلين-ساحة أكسندر»","t":"وأعلن فرانس المرة تلو المرة: «يجب أن يحشو المرء جوفه. إنّ إنساناً ما عنده القوة يجب أن يأكل. إذا لم يكن بطنك ممتلئاً فلا تستطيع أن تفعل شيئاً».","p":211,"b":5,"a":9,"c":"يقولها فرانس في الحانة بين اللقمة واللقمة، فيجعل الطعام شرطاً أولياً لكل قدرة إنسانية: من لا يشبع لا يستطيع أن يفعل شيئاً."},{"n":"«برلين-ساحة أكسندر»","t":"عاهرة لقاء ثلاثة ماركات، وستكون هذه سعيدة إذا ما استطاعت...","p":231,"b":5,"a":13,"c":"يحسب فرانس العلاقة بالمرأة كما يحسب صفقة صغيرة، بثمن بخس ورضا مفترض من الطرف الأضعف."},{"n":"«برلين-ساحة أكسندر»","t":"«ولا دخل، ولا دخل. الناس مزنوقون بالمال في هذه الأيام» «ماذا تعمل لو سمحت، أيها الجار؟» «عندي معاشي التقاعدي الزهيد. أردت في يوم من الأيام أن أكون رجلاً حراً، أن أعمل وأكسب نقودي. والآن ومنذ ثلاث سنوات عندي معاشي التقاعدي؛ كنت موظفاً في البريد إلى زمن طويل، وها أنا...»","p":250,"b":5,"a":3,"c":"أول صوت فقير مفصل في الكتاب: موظف بريد متقاعد بمعاش زهيد يبيع ما يشتريه من إعلانات الجرائد."},{"n":"«برلين-ساحة أكسندر»","t":"الناس الذين لم يكن عندهم ذات يوم مال، وها أنا ذا أتطرّق إلى ذلك، وأرى بنفسي كل شيء؛ ويحكون لي على الفور عما يجري، وأي بؤس يعانيه الناس إذا ما صارت بضع بفينيكات تحت أيديهم، وعندكم في البيت اشتريت شيئاً ما أيضاً، الناس في مسيس الحاجة ويسرّهم أن يتخلصوا من آلة عصر وبراد صغير.","p":251,"b":5,"a":4,"c":"الرجل الذي يبيع البطاقات البريدية يتكلم بلسان الفقر نفسه: بضع بفينيكات تكفي لتغيير سلوك الناس، والحاجة تدفعهم إلى بيع أدوات بيوتهم."},{"n":"«برلين-ساحة أكسندر»","t":"«وها أنت تعيش من خمسة وثمانين ماركاً في الشهر ولا تتقدّم»","p":252,"b":5,"a":3,"c":"العبارة تحمل التوبيخ والاتهام في آن: العيش من هذا المبلغ القليل يُحسب عجزاً عن التقدم، لا ضيقاً في الرزق."},{"n":"«برلين-ساحة أكسندر»","t":"«إنها تريد خبزة صغيرة» ترفعها المؤجرة من كتفيها، ويجلسونها على كرسي: «هذا ما تقوله هي دائماً حين يحدث لها هذا».","p":290,"b":6,"a":9,"c":"إيفا تسقط مغشياً عليها في بيت فرانس، وأول ما تطلب في غيبوبتها خبزة صغيرة."},{"n":"«برلين-ساحة أكسندر»","t":"«عد إلينا في بضعة أيام» «في بضعة أيام يمكن أن يموت المرء جوعاً» «بمثل هذه السرعة لا يمكن أن يموت المرء جوعاً في برلين، الجميع يفضون إلينا بمثل ذلك. وفضلاً عن ذلك لا يوجد نقود، ماركات لا غير، والأجرة نحن ندفعها من هنا، والمسكن مضبوط بطبيعة الحال».","p":296,"b":6,"a":3,"c":"أقوى مشهد بيروقراطي في الكتاب: فرانس يطلب معونة من الرعاية الاجتماعية بعد أن فقد ذراعه، فيرد الموظف بجدول زمني وقاعدة إدارية."},{"n":"«برلين-ساحة أكسندر»","t":"سقط رديء المتاع. استغلال ناس فقراء خسة ووضاعة.","p":303,"b":6,"a":12,"c":"مقطع من مونتاج الباعة في الشارع، يصف تجارة الملابس الرديئة التي تعيش على فقر الناس."},{"n":"«برلين-ساحة أكسندر»","t":"وبذلك تمّت حماية أسرتي من العوز. وفي تشرين الثاني سنة ١٩٢٤ هلّل كل السكان في منطقة الراين حين تحررت سكة الحديد الحكومية من وطأة الاحتلال البلجيكي.","p":306,"b":6,"a":3,"c":"إعلان مقطوع عن رجل فقد ذراعه اليمنى في العمل، يعلن في نهايته أنه حمى أسرته من العوز."},{"n":"«برلين-ساحة أكسندر»","t":"أخرج النقود. كسب المال، المال يحتاج إليه الإنسان.","p":316,"b":6,"a":7,"c":"جملة قصيرة تختصر تحول فرانس بعد فقدان ذراعه: من رجل يريد أن يكون مستقيماً إلى رجل يعترف أن المال هو الحاجة الأولى."},{"n":"«برلين-ساحة أكسندر»","t":"النظام النيابي يطيل بؤس اليد العاملة.","p":335,"b":6,"a":10,"c":"من خطاب سياسي في الحانة يستمع إليه فرانس مع فيللي. البؤس هنا يُنسب إلى نظام لا إلى حظ فردي، فيصبح الفقر مسألة سياسية: النظام البرلماني لا يخفف شقاء العمال بل يمد في عمره."},{"n":"«برلين-ساحة أكسندر»","t":"وتقدّم التقنية يزيد غنى الطبقة المالكة غنى على غنى، على العكس الفظيع من بؤس قطاعات المجتمع العريضة. فالدولة موجودة من أجل حماية امتيازات الطبقة المالكة وقمع عامة الشعب، فهي تشتغل بكل وسائل الحيل والعنف لإبقاء الاحتكار والفوارق الطبقية.","p":336,"b":6,"a":6,"c":"أشد عبارة تحليلية في الكتاب عن الفقر بوصفه بنية: كل تقدم تقني يزيد الغنى غنى والفقر فقراً، والدولة أداة لحفظ هذا التفاوت."},{"n":"«برلين-ساحة أكسندر»","t":"يا ملعوني هذه الأرض الذين ما زال المرء يجبركم على الجوع.","p":340,"b":6,"a":10,"c":"من حديث فوضوي يوبخ العمال على خنوعهم. الصيغة تجعل الجوع شيئاً يُفرض على الناس من الخارج، ويحمل من يفرضه مسؤولية أخلاقية، ويوبخ من يقبل به."},{"n":"«برلين-ساحة أكسندر»","t":"لكن في النهاية: فقراء وأغنياء كان لهم وجودهم دائماً، ونحن كلانا لا نغيّر هذا» «فقط: فليبقَ فقيراً من كانت لديه الرغبة في ذلك. أجل، ينبغي أن يكون الآخرون فقراء أمامي».","p":354,"b":6,"a":6,"c":"حوار بين صاحب الحانة والنجار يمرّ من التسليم إلى الرغبة: الأول يرى الفقر قديماً أزلياً، والثاني يريد أن يبقى فقيراً لأنه يحتاج أن يرى غيره أفقر منه."},{"n":"«برلين-ساحة أكسندر»","t":"لكن أوّلاً هو غارق جدّاً في ذلك: «قواد هو» ويعترف هو نفسه بذلك، وأن يكون مستقيماً، فقد انتهى هذا عنده.","p":393,"b":7,"a":7,"c":"فرانس صار يعترف بأنه قوّاد، والاعتراف نفسه هو الحدث. الرواية لا تصف الفقر هنا كعوز مادي بل كانهيار في المكانة: الرجل الذي أراد أن يكون مستقيماً صار يعيش من دخل امرأة، ويعرف ذلك ويسجله على نفسه."},{"n":"«برلين-ساحة أكسندر»","t":"فيعملون عملة سطو أخرى، إذ إننا لن نلتقي هكذا شباباً مرة أخرى.","p":400,"b":7,"a":5,"c":"جملة تبرر تكرار الجريمة بنفس منطق السوق: الفرصة لن تعود، فخذ منها الآن."},{"n":"«برلين-ساحة أكسندر»","t":"يا فتاة، توقّفت. يجب أن أعمل وإلا ساءت أحوالي وأفلست. لا تحكي هذا لأحد.","p":402,"b":7,"a":5,"c":"يقولها فرانس لميتسي بعد أول سطو مع بومز. الفقر يظهر كخوف دائم من السقوط: العمل ضرورة، والإفلاس تهديد، والجريمة هي الجواب العملي على الاثنين، مع وصية بالصمت لأن العار لا يُحكى."},{"n":"«برلين-ساحة أكسندر»","t":"«جلب لي فرانس مئتي مارك. أتعرفين من أين؟ من هناك، أنت تعرفين حق المعرفة» «بومز» «أجل، قال لي ذلك بنفسه؛ ما عساي أن أفعل؟»","p":404,"b":7,"a":5,"c":"المال ينتقل هنا بين ثلاثة رجال، وفرانس يعرف مصدره ولا ينكره، فيسأل: ما عساي أن أفعل؟ السؤال يلخص وضع الفقير الذي يعرف تماماً ثمن ما يقبله، ولا يجد بديلاً يقبله."},{"n":"«برلين-ساحة أكسندر»","t":"أن تحظى بكل النساء، يا راينهولد، وبهذه أيضاً لكن من أين الأخذ لا السرقة.","p":428,"b":7,"a":5,"c":"حوار بين لصوص عن النساء والمال ينتهي إلى قاعدة واحدة: السؤال ليس هل تأخذ، بل من أين."},{"n":"«برلين-ساحة أكسندر»","t":"قوّادك، إنك لفتاة حلوة. يا بنت، كيف لك أن تنبشي رجلاً مثل هذا، بذراع واحدة، فتاة بمثل هذا الحسن، وإنك ستحظين بعشرة على عدد أصابع اليد؟","p":441,"b":7,"a":13,"c":"يخاطب رجل ميتسي عن فرانس بصفته «قوّادك»، ويحسب جمالها بعدد الرجال الذين يمكن أن يحصلوا عليها."},{"n":"«برلين-ساحة أكسندر»","t":"دع المرأة الفقيرة، فهي تعيش من تأجير الغرفة.","p":450,"b":8,"a":1,"c":"تحذير عابر في أثناء تفتيش بيت: لا تأخذ شيئاً من امرأة فقيرة تعيش من كراء غرفة."},{"n":"«برلين-ساحة أكسندر»","t":"«تعطيني ٥ ماركات، ليس معي قرش واحد، وإلا فإن مؤجري سترميني خارجاً، وإلى فندق أوغست الرخيص لن أذهب، دائماً جوّ خانق» «خمسة ماركات، يمكنك أن تحصل عليها. ما هذا على الله بكثير»","p":463,"b":8,"a":2,"c":"طلب قرض صغير من صديق قديم يكشف سلسلة الضغوط: لا قرش، ومالك العقار يهدد بالطرد، والفندق الرخيص مرفوض لضيق جوّه."},{"n":"«برلين-ساحة أكسندر»","t":"«يا راينهولد، وهي لم تعد لديّ» «في مثل هذه الحال يجب أن تشارك» «لن أقوم بذلك، وقد قلت لك هذا» «أنت يا كارل، أنت تعرف حق المعرفة أننا نحطم لك عظامك، عظماً عظماً، ونتركك تموت جوعاً بجسد حيّ»","p":468,"b":8,"a":5,"c":"التهديد بالموت جوعاً داخل جماعة المجرمين نفسها: من لا يدفع تُحطم عظامه ويُترك جائعاً."},{"n":"«برلين-ساحة أكسندر»","t":"«مسكين أيضاً وهذا أعطاني نقوداً» «والآن لم يعد هو صديقك، أم إنه لم يعد لديه مال؟»","p":475,"b":8,"a":8,"c":"سؤال القاضي يفضح المعادلة التي يعيشها الفقراء: الصداقة تُقاس بالمال، وحين ينتهي المال ينتهي الصديق."},{"n":"«برلين-ساحة أكسندر»","t":"«عادي، غير عادي، ما هذا؟ هل متسوّل عاديّ وغنيّ غير عاديّ؟ فالغنيّ يكون غداً متسوّلاً والمتسوّل يكون غداً غنيّاً.»","p":500,"b":8,"a":11,"c":"سؤال يقلب التصنيف الاجتماعي رأساً على عقب: الفرق بين المتسول والغني ليس فرقاً في الطبيعة بل في اللحظة."},{"n":"«برلين-ساحة أكسندر»","t":"شخص بائس، رجل مهزوم، الآن دوره. سحقاً للقبضات التي هزمته!","p":504,"b":8,"a":11,"c":"النص نفسه يسمي فرانس بائساً ومهزوماً، ويسب القبضات التي أسقطته. البؤس هنا نتيجة مواجهات متكررة لا صفة ذاتية، والجملة تجعل من الهزيمة حدثاً جماعياً لا فشلاً فردياً."},{"n":"«برلين-ساحة أكسندر»","t":"صحيح هو فقير، إلا أن لديه مرح الشباب، سلك فيما مضى درب الحق، مقدّساً كان في نظره كلّ ما هو نبيل، والخسة والخبث لم يعرفها.","p":509,"b":8,"a":11,"c":"من أغنية السجين الميت: الفقر معطى واقعي، لكنه لا يمحو سيرة الرجل. النص يفصل بين الفقر وبين القيمة الأخلاقية، وهو الفصل الذي يرفضه المجتمع في كل صفحات الكتاب."},{"n":"«برلين-ساحة أكسندر»","t":"الجمعة بالذات حين يتلقون ظرف الأجر.","p":516,"b":8,"a":10,"c":"تفصيل في وصف القبض على الناس: الشرطة تختار يوم الجمعة، حين يتسلم العمال ظرف أجرهم."},{"n":"«برلين-ساحة أكسندر»","t":"هم طاردوني بما فيه الكفاية، عملت ما كان في وسعي، أأنا إنسان أم إنني لست بإنسان.","p":517,"b":8,"a":11,"c":"آخر ما يقوله فرانس قبل أن يطلق النار على الشرطي. السؤال ليس خطابياً: من دُفع إلى حدّ الفقر والمطاردة يسأل عن إنسانيته، والجواب الذي يعطيه النص هو الرصاصة."},{"n":"«برلين-ساحة أكسندر»","t":"الرجل المحترم، وهنا لا يسجن في الواقع إلا ناس بؤساء لا يقدرون على أكثر من ذلك.","p":528,"b":9,"a":6,"c":"يقولها راينهولد وهو يرى نفسه في الخارج. الجملة تصوغ نظرية كاملة في العدالة: السجن ليس عقاباً على الفعل بل على العجز عن دفع ثمن النجاة، والفقر هنا هو التهمة الحقيقية."},{"n":"«برلين-ساحة أكسندر»","t":"هذا هو الآن عاطل عن العمل. وهذا راح كونراد يتبجح أمامه كيف هي حاله ويدفع عنه في الحانة.","p":529,"b":9,"a":1,"c":"صديق قديم من زمن الرعاية الاجتماعية صار عاطلاً عن العمل، وكونراد يتفضل عليه بدفع الحساب."},{"n":"«برلين-ساحة أكسندر»","t":"والنقود، لا تنسَ، ١٠٠٠ مارك، وتتقاضى إعانة البطالة وتفكّر بمسألة ١٠٠٠ مارك.","p":530,"b":9,"a":3,"c":"راينهولد يجمع في جملة واحدة إعانة البطالة ومكافأة الإبلاغ عن قاتل. الفقر هنا يجعل من المال الوحيد المطروح: من لا دخل له يفكر في الجائزة كما يفكر في الراتب، والحساب يسبق الأخلاق."},{"n":"«برلين-ساحة أكسندر»","t":"إلا أنني سأجوع حتماً ذات مرة، فما عساهم أن يفعلوا هؤلاء بدوائهم، في وسعهم أن يفعلوا ما يشاؤون.","p":533,"b":9,"a":9,"c":"في مستشفى المجاذيب، يقرر فرانس الصمت ورفض الطعام، ويضع جوعه في مقابل أدوية الأطباء."},{"n":"«برلين-ساحة أكسندر»","t":"المعرفة ما هو الكائن الجهنمي، هذا هو نحن، استيقظوا، يا ملعوني هذه الأرض الذين يرغمهم دائماً وأبداً أحدٌ ما على الجوع.","p":535,"b":9,"a":10,"c":"صيحة في المستشفى تصل المأساة الفردية بالفقر الجماعي: الكائن الجهنمي هو «نحن»، والجوع شيء يُرغم عليه الناس من قوة خارجية."},{"n":"«برلين-ساحة أكسندر»","t":"الموت جوعاً إلى هذا الحد تمادى هذا.","p":542,"b":9,"a":14,"c":"تشخيص الأطباء لحالة فرانس: ليس مرضاً عضوياً، بل جوع بلغ حدّ الموت. النص يصل هنا إلى أبسط تعريف للفقر وأقصاه: جسد لم يبقَ فيه ما يُستهلك، وحياة تُقاس بالطعام الذي لم يصل."},{"n":"«برلين-ساحة أكسندر»","t":"...ومائل إلى الاصفرار، مع تورمات مائية على الكعبيين، خزب جوع.","p":543,"b":9,"a":9,"c":"وصف طبي لجسد جائع: شحوب واصفرار وتورم في الكعبين. الرواية تسجل الفقر بلغة التشريح، فتحوّل البؤس الاجتماعي إلى علامات تُرى على الجلد، وهذا من أدق ما في الكتاب."},{"n":"«برلين-ساحة أكسندر»","t":"ألا يمكنك أن تقدمي لي فنجان قهوة... إذن، فليخرج المرء كل ما في جعبته من نقود صغيرة.","p":556,"b":9,"a":1,"c":"رجل يقف على باب امرأة يسأل فنجان قهوة، ثم يستنبط من سؤالها عن زوجها الميت إذناً بأن تخرج ما في جيبها."},{"n":"«برلين-ساحة أكسندر»","t":"الصوم في بوخ، فقد قارب هذا حدّ الموت جوعاً، وفي هذه الحال تأخذ المسألة وقتاً حتى يملأ المرء بطنه.","p":573,"b":9,"a":14,"c":"سطر إخباري هادئ عن سجن بوخ: الإضراب عن الطعام قرّب فرانس من الموت جوعاً، والجسد يحتاج وقتاً ليعود."}]};
+
+(function(){
+  "use strict";
+  const recs = DATA.records;
+  const axes = DATA.axes;
+  const books = DATA.books;
+
+  const $ = id => document.getElementById(id);
+  const cardsEl = $('cards'), qEl = $('q'), clearEl = $('clear'), statusEl = $('status'),
+        resetEl = $('reset'), emptyEl = $('empty'), axisSel = $('axisSel'),
+        novelChips = $('novelChips'), bookChips = $('bookChips'), bookHint = $('bookHint');
+
+  const NOVELS = ['«بداية ونهاية»','«برلين-ساحة أكسندر»'];
+
+  // --- normalisation for forgiving Arabic search ---
+  const DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function norm(s){
+    return (s||'')
+      .replace(DIACRITICS,'')
+      .replace(/[\u0622\u0623\u0625\u0627\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/[\u0624\u0626]/g,'\u0621')
+      .replace(/[^\p{L}\p{N}]+/gu,' ')
+      .trim().toLowerCase();
+  }
+  recs.forEach(r => { r._s = norm(r.t) + ' ' + norm(r.c); });
+
+  const state = { q:'', novel:'', book:'', axis:'' };
+
+  function match(r, skip){
+    if(state.q){
+      const toks = norm(state.q).split(' ').filter(Boolean);
+      for(const tk of toks){ if(r._s.indexOf(tk) === -1) return false; }
+    }
+    if(skip !== 'novel' && state.novel && r.n !== state.novel) return false;
+    if(skip !== 'book'  && state.book  && String(r.b) !== state.book) return false;
+    if(skip !== 'axis'  && state.axis){
+      if(String(r.a) !== state.axis) return false;
+    }
+    return true;
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function chip(label, value, count, active, disabled){
+    return '<button class="chip" type="button" data-v="' + esc(value) + '" aria-pressed="' + (active?'true':'false') + '"'
+      + (disabled?' disabled':'') + '>' + esc(label) + ' <span class="n">' + count + '</span></button>';
+  }
+
+  function buildChips(){
+    // novel facet counts: ignore the novel selection itself
+    let h = '';
+    const nAll = recs.filter(r => match(r,'novel')).length;
+    h += chip('الكل', '', nAll, state.novel === '', false);
+    NOVELS.forEach(nv => {
+      const c = recs.filter(r => match(r,'novel') && r.n === nv).length;
+      h += chip(nv, nv, c, state.novel === nv, false);
+    });
+    novelChips.innerHTML = h;
+
+    // book facet counts: ignore the book selection itself
+    const mahfouzOnly = state.novel === NOVELS[0];
+    let b = '';
+    const bAll = recs.filter(r => match(r,'book')).length;
+    b += chip('الكل', '', bAll, state.book === '', mahfouzOnly);
+    ['5','6','7','8','9'].forEach(k => {
+      const c = recs.filter(r => match(r,'book') && String(r.b) === k).length;
+      b += chip('الكتاب ' + books[k], k, c, state.book === k, mahfouzOnly);
+    });
+    bookChips.innerHTML = b;
+    bookHint.classList.toggle('on', mahfouzOnly);
+
+    // axis select counts: ignore the axis selection itself
+    const prev = state.axis;
+    let o = '<option value="">كل المحاور (' + recs.filter(r => match(r,'axis')).length + ')</option>';
+    axes.forEach((ax, i) => {
+      const c = recs.filter(r => match(r,'axis') && r.a === i + 1).length;
+      o += '<option value="' + (i+1) + '">' + esc(ax) + ' (' + c + ')</option>';
+    });
+    axisSel.innerHTML = o;
+    axisSel.value = prev;
+  }
+
+  const copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+
+  function card(r, i){
+    let top = '<span class="novel">' + esc(r.n) + '</span>'
+      + '<span class="dot">·</span><span class="page">ص. ' + r.p + '</span>';
+    if(r.b) top += '<span class="dot">·</span><span class="book">الكتاب ' + esc(books[String(r.b)]) + '</span>';
+    let meta = '<div class="meta"><div class="top">' + top + '</div>';
+    if(r.a) meta += '<span class="axisline"><span class="axl">المحور:</span> ' + esc(axes[r.a-1]) + '</span>';
+    meta += '</div>';
+    return '<article class="card" data-i="' + i + '">'
+      + '<p class="q">' + esc(r.t) + '</p>'
+      + meta
+      + '<p class="c">' + esc(r.c) + '</p>'
+      + '<div class="cardfoot"><button class="copy" type="button" data-i="' + i + '">' + copyIcon + 'نسخ الاقتباس</button></div>'
+      + '</article>';
+  }
+
+  function render(){
+    const shown = [];
+    recs.forEach((r,i) => { if(match(r)) shown.push(i); });
+
+    cardsEl.innerHTML = shown.map(i => card(recs[i], i)).join('');
+    const total = recs.length;
+    statusEl.innerHTML = shown.length === total
+      ? 'يعرض <b>' + total + '</b> مقطعاً'
+      : 'يعرض <b>' + shown.length + '</b> من <b>' + total + '</b> مقطعاً';
+    emptyEl.hidden = shown.length !== 0;
+    const active = state.q || state.novel || state.book || state.axis;
+    resetEl.hidden = !active;
+    clearEl.hidden = !state.q;
+    buildChips();
+  }
+
+  function syncURL(){
+    try{
+      const u = new URL(location.href);
+      const p = u.searchParams;
+      [['q','q'],['novel','novel'],['book','book'],['axis','axis']].forEach(([k,s]) => {
+        if(state[s]) p.set(k, state[s]); else p.delete(k);
+      });
+      history.replaceState(null, '', u.href);
+    }catch(e){ /* file:// may refuse; the page still works */ }
+  }
+
+  function set(patch){
+    Object.assign(state, patch);
+    if(state.novel === NOVELS[0]) state.book = '';
+    render();
+    syncURL();
+  }
+
+  // events
+  qEl.addEventListener('input', () => set({ q: qEl.value.trim() }));
+  clearEl.addEventListener('click', () => { qEl.value = ''; set({ q:'' }); qEl.focus(); });
+  resetEl.addEventListener('click', () => { qEl.value=''; set({ q:'', novel:'', book:'', axis:'' }); });
+  novelChips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b || b.disabled) return;
+    set({ novel: b.dataset.v });
+  });
+  bookChips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b || b.disabled) return;
+    set({ book: b.dataset.v });
+  });
+  axisSel.addEventListener('change', () => set({ axis: axisSel.value }));
+
+  // copy
+  let copyTimer = null;
+  function copyText(text, btn){
+    const done = () => {
+      btn.classList.add('done');
+      btn.lastChild.textContent = ' نُسخ';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { btn.classList.remove('done'); btn.lastChild.textContent = ' نسخ الاقتباس'; }, 1800);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  }
+  cardsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.copy'); if(!btn) return;
+    const r = recs[Number(btn.dataset.i)];
+    copyText('«' + r.t + '»\n(' + r.n + '، ص. ' + r.p + ')', btn);
+  });
+
+  // header numbers
+  $('sTotal').textContent = recs.length;
+  $('sMah').textContent = recs.filter(r => r.n === NOVELS[0]).length;
+  $('sBer').textContent = recs.filter(r => r.n === NOVELS[1]).length;
+  $('sAxis').textContent = axes.length;
+
+  // initial state from the URL (lets a filtered view be shared or bookmarked)
+  try{
+    const p = new URLSearchParams(location.search);
+    if(p.get('q')) { state.q = p.get('q'); qEl.value = state.q; }
+    if(p.get('novel') && NOVELS.indexOf(p.get('novel')) > -1) state.novel = p.get('novel');
+    if(p.get('book') && ['5','6','7','8','9'].indexOf(p.get('book')) > -1) state.book = p.get('book');
+    if(p.get('axis')) state.axis = p.get('axis');
+    if(state.novel === NOVELS[0]) state.book = '';
+  }catch(e){}
+
+  render();
+})();
+</script>
+</body>
+</html>
